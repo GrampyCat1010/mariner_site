@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<!-- Объявление: документ в формате HTML5 -->
+<html lang="ru">
+<!-- Корневой тег страницы. lang="ru" — основной язык контента русский (для поисковиков и читалок) -->
+<head>
+<!-- HEAD — служебная часть страницы: метаданные, шрифты, стили. На экране не отображается -->
+
+  <meta charset="UTF-8">
+  <!-- Кодировка страницы UTF-8 — чтобы корректно показывались русские буквы и спецсимволы -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Адаптивность под мобильные: ширина = ширине экрана устройства, начальный зум = 1 -->
+
+  <title>МАРИНЕР — Катера, Лодки, Моторы | Саратов</title>
+  <!-- Заголовок вкладки браузера и текст ссылки в выдаче Google/Яндекс -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- preconnect — заранее устанавливает соединение с сервером Google Fonts,
+       чтобы шрифты грузились быстрее (оптимизация скорости загрузки) -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Подключаем 2 шрифта с Google Fonts:
+       Russo One — для заголовков (жирный/декоративный),
+       PT Sans Narrow — для основного текста (узкий) -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- Подключаем наш файл стилей style.css -->
+</head>
+
+<body>
+<!-- BODY — видимая часть страницы, всё, что показывается пользователю -->
+
+<!-- NAV -->
+<!-- Верхняя навигационная панель (логотип + меню + телефон). Прилипает к верху при скролле -->
+<nav>
+  <div class="nav-inner">
+    <!-- Внутренний контейнер с ограничением по ширине (макс. 1280px) -->
+
+    <a class="nav-logo" href="#">
+      <!-- Логотип-ссылка, ведёт наверх страницы -->
+      <img id="nl" src="" alt="Маринер">
+      <!-- Картинка логотипа. src="" пустой — реальное изображение вставит script.js через id="nl" -->
+      <div>
+        <div class="nav-logo-name">МАРИНЕР</div>
+        <!-- Название компании рядом с логотипом -->
+        <div class="nav-logo-sub">Саратов &nbsp;&bull;&nbsp; с 1999 года</div>
+        <!-- Подпись под названием. &nbsp; — неразрывный пробел, &bull; — точка-маркер • -->
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <!-- Меню навигации. Каждый пункт — якорная ссылка на секцию ниже на странице -->
+      <li><a href="#brands">Бренды</a></li>
+      <li><a href="#hipea">Моторы HIDEA</a></li>
+      <li><a href="#about">О нас</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+
+    <a href="tel:+78452937495" class="nav-phone">93‑74‑95</a>
+    <!-- Кнопка-телефон. tel: — при клике на мобильном откроет звонилку.
+         На ПК скрипт перехватит клик и скопирует номер в буфер обмена -->
+  </div>
+</nav>
+
+<!-- TOPBAR -->
+<!-- Жёлтая полоса под навигацией с кратким перечнем услуг и адресом -->
+<div class="topbar">
+  Катера &bull; Лодки &bull; Моторы &bull; Аксессуары и запчасти для катеров, лодок и яхт
+  &nbsp;&nbsp;|&nbsp;&nbsp;Саратов, ул. Октябрьская, 60
+</div>
+
+<!-- HERO -->
+<!-- Главная "обложка" сайта — первое, что видит посетитель. Большой блок с заголовком и кнопками -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <!-- Декоративное синее свечение в углу (просто фоновый эффект, без содержимого) -->
+
+  <div class="hero-inner">
+    <!-- Внутренний контейнер: сетка из двух колонок (текст слева + логотип справа) -->
+
+    <div class="hero-left">
+      <!-- Левая колонка — весь текст и кнопки -->
+
+      <div class="hero-since"><strong style="font-family:'Russo One',sans-serif;font-size:1rem;letter-spacing:3px;text-transform:uppercase">С 1999 года &mdash; более 25 лет на рынке Саратова</strong></div>
+      <!-- Подпись "С 1999 года..." с золотой полоской слева. &mdash; — длинное тире — -->
+
+      <ul class="hero-list">
+        <!-- Список главных категорий товаров со стрелочками-треугольниками -->
+        <li class="gold">КАТЕРА &nbsp;&bull;&nbsp; ЛОДКИ &nbsp;&bull;&nbsp; МОТОРЫ</li>
+        <!-- Первый пункт выделен золотым цветом (класс .gold) -->
+        <li>Аксессуары и комплектующие для катеров, лодок и яхт</li>
+        <li>Запчасти для лодочных моторов</li>
+      </ul>
+
+      <div class="hero-phone">
+        <!-- Крупные жёлтые номера телефонов. display:block — каждый номер на своей строке -->
+        <a href="tel:+78452937495" style="color:inherit;text-decoration:none;display:block">+7 (8452) 93&#8209;74&#8209;95</a>
+        <!-- &#8209; — неразрывный дефис, чтобы номер не переносился на новую строку -->
+        <a href="tel:+79271502757" style="color:inherit;text-decoration:none;display:block">+7 (927) 150&#8209;27&#8209;57</a>
+      </div>
+
+      <div class="hero-btns">
+        <!-- Две кнопки действия -->
+        <a href="https://hidea.ru" target="_blank" rel="noopener" class="btn-gold">Моторы HIDEA</a>
+        <!-- target="_blank" — открыть в новой вкладке. rel="noopener" — безопасность (новая вкладка
+             не получит доступ к нашей странице через window.opener) -->
+        <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2+%D1%83%D0%BB.+%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%D1%81%D0%BA%D0%B0%D1%8F+60+%D0%9C%D0%B0%D1%80%D0%B8%D0%BD%D0%B5%D1%80" target="_blank" rel="noopener" class="btn-out">Как найти нас</a>
+        <!-- Ссылка ведёт на Яндекс.Карты с адресом. Длинная строка %D0%A1... — это URL-encoded
+             русский текст "Саратов ул. Октябрьская 60 Маринер" -->
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- Правая колонка — большой логотип. На мобильных скрывается (см. CSS @media) -->
+      <img id="hl" class="hero-logo-big" src="" alt="Маринер">
+      <!-- src="" пустой — картинку вставит script.js через id="hl" -->
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<!-- "Бегущая строка" с названиями брендов. Анимация движения справа налево — задана в CSS -->
+<div class="ticker">
+  <div class="ticker-track">
+    <!-- Список брендов дублируется ДВА раза. Это нужно для бесшовной анимации:
+         когда первая копия "уезжает" влево, на её место заходит вторая, и петля выглядит непрерывной -->
+    <span>Mercury</span><span>MerCruiser</span><span>Tohatsu</span>
+    <span>HIDEA</span><span>Quicksilver</span><span>Yamaha</span><span>Sea-Pro</span>
+    <span>attwood</span><span>Suzuki</span><span>Lowrance</span><span>MotorGuide</span>
+    <span>Honda Marine</span><span>Humminbird</span><span>Evinrude</span><span>Raymarine</span>
+    <span>Garmin</span>
+    <!-- ↓↓↓ Вторая (дублирующая) копия списка для бесшовной зацикленной прокрутки ↓↓↓ -->
+    <span>Mercury</span><span>MerCruiser</span><span>Tohatsu</span>
+    <span>HIDEA</span><span>Quicksilver</span><span>Yamaha</span><span>Sea-Pro</span>
+    <span>attwood</span><span>Suzuki</span><span>Lowrance</span><span>MotorGuide</span>
+    <span>Honda Marine</span><span>Humminbird</span><span>Evinrude</span><span>Raymarine</span>
+    <span>Garmin</span>
+  </div>
+</div>
+
+<!-- BRANDS -->
+<!-- Секция "Бренды": круглый "иллюминатор" со списком брендов внутри. id="brands" — якорь для меню -->
+<section class="brands-section" id="brands">
+  <div class="brands-inner">
+    <div class="sec-eye">Бренды в наличии и под заказ</div>
+    <!-- Маленький жёлтый "надзаголовок" над основным заголовком секции -->
+
+    <h2 class="sec-title">Всё для <span>воды и отдыха</span></h2>
+    <!-- Основной заголовок. <span> вокруг "воды и отдыха" — чтобы покрасить эту часть в золотой -->
+
+    <div class="porthole fi">
+      <!-- Круг-иллюминатор с медной рамкой. Класс .fi — для появления с анимацией при скролле -->
+      <a class="bp bold" href="https://www.mercurymarine.com" target="_blank" rel="noopener">MERCURY&reg;</a>
+      <!-- .bp — кнопка-бренд. .bold — крупный/жирный вариант. &reg; = знак ® -->
+      <a class="bp bold" href="https://www.mercurymarine.com/mercruiser" target="_blank" rel="noopener">MerCruiser</a>
+      <a class="bp lg bold" href="https://hidea.ru" target="_blank" rel="noopener">HIDEA</a>
+      <!-- .lg — самая крупная кнопка (HIDEA — флагман, мы их официальный дилер) -->
+      <a class="bp bold" href="https://www.tohatsu.com" target="_blank" rel="noopener">Tohatsu</a>
+      <a class="bp" href="https://www.quicksilver-products.com" target="_blank" rel="noopener">Quicksilver&reg;</a>
+      <a class="bp bold" href="https://yamaha-motor.com/water" target="_blank" rel="noopener">YAMAHA</a>
+      <a class="bp" href="https://www.sea-pro.ru" target="_blank" rel="noopener">Sea-Pro</a>
+      <a class="bp" href="https://www.attwood.com" target="_blank" rel="noopener">attwood</a>
+      <a class="bp bold" href="https://www.suzukimarine.com" target="_blank" rel="noopener">SUZUKI</a>
+      <a class="bp" href="https://www.lowrance.com" target="_blank" rel="noopener">Lowrance</a>
+      <a class="bp" href="https://www.motorguide.com" target="_blank" rel="noopener">MotorGuide&reg;</a>
+      <a class="bp bold" href="https://marine.honda.ru" target="_blank" rel="noopener">Honda Marine</a>
+      <a class="bp" href="https://www.humminbird.com" target="_blank" rel="noopener">Humminbird</a>
+      <a class="bp" href="https://www.evinrude.com" target="_blank" rel="noopener">Evinrude</a>
+      <a class="bp" href="https://www.raymarine.com" target="_blank" rel="noopener">Raymarine</a>
+      <a class="bp" href="https://www.garmin.com/en-US/marine" target="_blank" rel="noopener">Garmin</a>
+    </div>
+
+    <p class="brands-desc" style="font-size:0.85rem;letter-spacing:1px;color:rgba(255,255,255,0.5)">
+      Катера, лодки, моторы &bull; Аксессуары и запчасти для катеров, лодок и яхт
+    </p>
+    <!-- Подпись под иллюминатором -->
+  </div>
+</section>
+
+<!-- HIDEA -->
+<!-- Секция с подвесными моторами HIDEA. Карточки моторов сюда вставит script.js -->
+<section class="hipea-section" id="hipea">
+  <div class="hipea-inner">
+    <div class="sec-eye">Официальный дилер HIDEA</div>
+
+    <div class="hipea-head fi">
+      <!-- Шапка секции: синий бейдж "HIDEA" и заголовок рядом -->
+      <div class="hipea-badge"><div class="hipea-dot"></div>HIDEA</div>
+      <!-- .hipea-dot — голубая светящаяся точка-индикатор внутри бейджа -->
+      <h2 class="sec-title" style="margin-bottom:0">Подвесные <span>моторы</span></h2>
+    </div>
+
+    <p class="hipea-intro fi">
+      HIDEA &mdash; надёжные 4-тактные подвесные лодочные моторы с отличным соотношением цены и качества.
+      Экономичны, просты в обслуживании, долговечны &mdash; идеальны для российских условий эксплуатации.
+    </p>
+
+    <div class="motors-grid" id="mg"></div>
+    <!-- Пустая сетка. id="mg" — сюда JS вставит карточки моторов из массива `motors` -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<!-- Секция "О нас": два столбца — текст слева, карточка с режимом работы справа -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+
+    <div class="atxt fi">
+      <!-- Левая колонка с текстом про магазин -->
+      <div>
+        <div class="sec-eye">О нас</div>
+        <h2 class="sec-title">Магазин <span>&laquo;Маринер&raquo;</span></h2>
+        <!-- &laquo; &raquo; — типографские кавычки-ёлочки « » -->
+      </div>
+
+      <p class="ap">
+        Специализированный магазин водной техники в Саратове.
+        <strong style="color:var(--gold)">С 1999 года</strong> &mdash; более 25 лет &mdash; помогаем жителям
+        Поволжья выбирать надёжное оборудование для активного отдыха на воде.
+      </p>
+      <!-- var(--gold) — обращение к CSS-переменной (золотой цвет задан в :root в style.css) -->
+
+      <p class="ap">
+        Продаём лодочные моторы, катера, лодки, аксессуары и запчасти ведущих мировых производителей.
+        Обеспечиваем гарантийный и постгарантийный сервис.
+      </p>
+
+      <ul class="fl">
+        <!-- Список преимуществ магазина с треугольниками-маркерами -->
+        <li>Официальный дилер HIDEA — лодочные моторы с лучшим соотношением цены и качества</li>
+        <li>Большой склад оригинальных запчастей для лодочных моторов</li>
+        <li>Квалифицированный технический сервис &mdash; гарантийный и постгарантийный ремонт</li>
+        <li>Бесплатная консультация по подбору мотора под вашу лодку и задачи</li>
+        <li>Доставка по Саратову и Саратовской области</li>
+      </ul>
+
+      <a href="tel:+79271502757" class="btn-gold" style="align-self:flex-start">&#9742; +7 (927) 150&#8209;27&#8209;57</a>
+      <!-- &#9742; — символ телефонной трубки ✆ -->
+    </div>
+
+    <div class="fi">
+      <!-- Правая колонка — карточка с расписанием работы -->
+      <div class="scard">
+        <div class="scard-lbl">Режим работы</div>
+
+        <div class="srows">
+          <!-- Строки расписания -->
+          <div class="sr">
+            <div class="sr-day">Понедельник &mdash; Пятница</div>
+            <div class="sr-time">10:00 &mdash; 18:00</div>
+          </div>
+          <div class="sr">
+            <div class="sr-day">Суббота</div>
+            <div class="sr-off">Выходной</div>
+          </div>
+          <div class="sr">
+            <div class="sr-day">Воскресенье</div>
+            <div class="sr-off">Выходной</div>
+          </div>
+        </div>
+
+        <div class="open-badge" id="obadge">● ОТКРЫТО</div>
+        <!-- Бейдж "● ОТКРЫТО / ● ЗАКРЫТО". Текст и цвет (зелёный/красный) переключает скрипт
+             в зависимости от текущего дня недели и времени. id="obadge" — точка входа из JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<!-- Секция "Контакты": слева — телефоны/адрес/часы, справа — стилизованная "карта" с пином -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+
+    <div class="cblocks fi">
+      <!-- Левая колонка — блоки с контактной информацией -->
+      <div>
+        <div class="sec-eye">Контакты</div>
+        <h2 class="sec-title">Как нас <span>найти</span></h2>
+      </div>
+
+      <div class="cb">
+        <!-- .cb — контактный блок с золотой вертикальной полоской слева -->
+        <div class="cb-lbl">Телефон</div>
+        <a href="tel:+78452937495" class="cb-val">+7 (8452) 93&#8209;74&#8209;95</a>
+        <a href="tel:+79271502757" class="cb-val">+7 (927) 150&#8209;27&#8209;57</a>
+        <div class="cb-sub">Пн–Пт 10:00–18:00</div>
+      </div>
+
+      <div class="cb">
+        <div class="cb-lbl">Адрес</div>
+        <div class="cb-val" style="font-size:1.05rem">г. Саратов, ул. Октябрьская, 60</div>
+        <div class="cb-sub">Вблизи Волги</div>
+      </div>
+
+      <div class="cb">
+        <div class="cb-lbl">Время работы</div>
+        <div class="cb-val" style="font-size:1.05rem">Пн&ndash;Пт: 10:00 &ndash; 18:00</div>
+        <!-- &ndash; — короткое тире – (между диапазонами) -->
+        <div class="cb-sub">Сб, Вс &mdash; выходной</div>
+      </div>
+
+      <a href="tel:+78452937495" class="btn-gold" style="align-self:flex-start">Позвонить нам</a>
+      <!-- Особая кнопка: скрипт ловит именно её по тексту "Позвонить нам"
+           и копирует номер +7 (927) 150-27-57 (а не тот, что в href) -->
+    </div>
+
+    <div class="map-box fi">
+      <!-- Правая колонка — стилизованный "макет" карты (не настоящая карта) -->
+      <div class="map-bg"></div>
+      <!-- Фон с сеткой клеточек (имитация карты) -->
+
+      <div class="map-pin">
+        <div class="map-emoji">📍</div>
+        <!-- Эмодзи-пин. Анимация "покачивание" задана в CSS (@keyframes bob) -->
+        <div class="map-addr">ул. Октябрьская, 60</div>
+        <div class="map-city">г. Саратов</div>
+        <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D1%80%D0%B0%D1%82%D0%BE%D0%B2+%D1%83%D0%BB.+%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%D1%81%D0%BA%D0%B0%D1%8F+60+%D0%9C%D0%B0%D1%80%D0%B8%D0%BD%D0%B5%D1%80" target="_blank" rel="noopener" class="map-link">Открыть на Яндекс.Картах &rarr;</a>
+        <!-- &rarr; — стрелка вправо → -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!-- Подвал сайта: логотип + повторение контактов + реквизиты ИП -->
+<footer>
+  <div class="footer-inner">
+    <div class="fbrand">
+      <img id="fl" src="" alt="Маринер">
+      <!-- Третий логотип (в подвале). src="" — заполняет скрипт через id="fl" -->
+      <div class="fbrand-name">МАРИНЕР</div>
+    </div>
+    <div class="footer-right">
+      <div class="finfo">г. Саратов, ул. Октябрьская, 60</div>
+      <div class="finfo">+7 (8452) 93&#8209;74&#8209;95 &nbsp;|&nbsp; +7 (927) 150&#8209;27&#8209;57</div>
+      <div class="finfo">ИП Дубовицкий С.А.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<!-- Модальное окно с подробностями о моторе. По умолчанию скрыто (opacity:0, pointer-events:none).
+     Открывается, когда пользователь кликает по карточке мотора (логика в script.js, функция openMod) -->
+<div class="modal-ov" id="mov">
+  <!-- .modal-ov — затемнённая подложка на весь экран. id="mov" — ловится скриптом -->
+  <div class="modal">
+    <!-- Сама "коробочка" модального окна с тёмно-синим фоном и золотой рамкой -->
+
+    <button class="modal-x" id="mx">&#10005;</button>
+    <!-- Крестик закрытия. &#10005; = ✕. id="mx" — на него скрипт вешает закрытие -->
+
+    <div class="modal-title" id="mt"></div>
+    <!-- Заголовок модалки (название мотора + л.с.). Текст вставляет скрипт через id="mt" -->
+
+    <div class="modal-desc" id="md"></div>
+    <!-- Описание мотора. Текст вставляет скрипт через id="md" -->
+
+    <div class="modal-specs" id="ms"></div>
+    <!-- Таблица характеристик (тип, мощность, цилиндры, объём и т.д.).
+         HTML генерирует скрипт через id="ms" -->
+
+    <a href="tel:+78452937495" class="btn-gold">+7 (8452) 93&#8209;74&#8209;95</a>
+    <!-- Кнопка "позвонить" внизу модалки -->
+  </div>
+</div>
+
+<div id="cp-toast">НОМЕР СКОПИРОВАН</div>
+<!-- "Тост"-уведомление, всплывающее снизу, когда пользователь скопировал номер.
+     По умолчанию невидимое (opacity:0). Скрипт включает/выключает его через id="cp-toast" -->
+
+<script src="script.js"></script>
+<!-- Подключаем JS-файл. Помещён в самый конец body, чтобы DOM уже был построен,
+     когда скрипт начнёт искать элементы по id -->
+
+</body>
+</html>
