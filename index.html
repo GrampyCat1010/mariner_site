@@ -50,11 +50,14 @@
     </a>
 
     <ul class="nav-links">
-      <!-- Меню навигации. Каждый пункт — якорная ссылка на секцию ниже на странице -->
+      <!-- Меню навигации. Каждый пункт — якорная ссылка (href="#имя") на секцию ниже.
+           При клике браузер находит секцию с таким же id и плавно прокручивает к ней
+           (плавность задана в CSS: html{scroll-behavior:smooth}). Текст #имя появляется
+           в адресной строке — поэтому имена сделаны на латинице без опечаток. -->
       <li><a href="#brands">Бренды</a></li>
-      <li><a href="#hipea">Моторы HIDEA</a></li>
-      <li><a href="#about">О нас</a></li>
-      <li><a href="#contact">Контакты</a></li>
+      <li><a href="#hidea">Моторы HIDEA</a></li>
+      <li><a href="#about-us">О нас</a></li>
+      <li><a href="#our-contacts">Контакты</a></li>
     </ul>
 
     <a href="tel:+78452937495" class="nav-phone">93‑74‑95</a>
@@ -128,13 +131,13 @@
     <span>Mercury</span><span>MerCruiser</span><span>Tohatsu</span>
     <span>HIDEA</span><span>Quicksilver</span><span>Yamaha</span><span>Sea-Pro</span>
     <span>attwood</span><span>Suzuki</span><span>Lowrance</span><span>MotorGuide</span>
-    <span>Honda Marine</span><span>Humminbird</span><span>Evinrude</span><span>Raymarine</span>
+    <span>Honda Marine</span><span>Humminbird</span>
     <span>Garmin</span>
     <!-- ↓↓↓ Вторая (дублирующая) копия списка для бесшовной зацикленной прокрутки ↓↓↓ -->
     <span>Mercury</span><span>MerCruiser</span><span>Tohatsu</span>
     <span>HIDEA</span><span>Quicksilver</span><span>Yamaha</span><span>Sea-Pro</span>
     <span>attwood</span><span>Suzuki</span><span>Lowrance</span><span>MotorGuide</span>
-    <span>Honda Marine</span><span>Humminbird</span><span>Evinrude</span><span>Raymarine</span>
+    <span>Honda Marine</span><span>Humminbird</span>
     <span>Garmin</span>
   </div>
 </div>
@@ -150,25 +153,27 @@
     <!-- Основной заголовок. <span> вокруг "воды и отдыха" — чтобы покрасить эту часть в золотой -->
 
     <div class="porthole fi">
-      <!-- Круг-иллюминатор с медной рамкой. Класс .fi — для появления с анимацией при скролле -->
-      <a class="bp bold" href="https://www.mercurymarine.com" target="_blank" rel="noopener">MERCURY&reg;</a>
-      <!-- .bp — кнопка-бренд. .bold — крупный/жирный вариант. &reg; = знак ® -->
-      <a class="bp bold" href="https://www.mercurymarine.com/mercruiser" target="_blank" rel="noopener">MerCruiser</a>
+      <!-- Круг-иллюминатор с медной рамкой. Класс .fi — для появления с анимацией при скролле.
+           Внутри — кнопки-ссылки на брендов. У всех ссылок target="_blank" (открыть в новой
+           вкладке) и rel="noopener" (безопасность: новая вкладка не получит доступ к нашей
+           странице через window.opener). Ссылки ведут на официальных представителей/
+           дистрибьюторов брендов в России. -->
+      <a class="bp bold" href="https://mercury-russia.ru/" target="_blank" rel="noopener">MERCURY&reg;</a>
+      <!-- .bp — кнопка-бренд (brand pill). .bold — крупный/жирный вариант. &reg; = знак ® -->
+      <a class="bp bold" href="https://m-powergroup.ru/" target="_blank" rel="noopener">MerCruiser</a>
       <a class="bp lg bold" href="https://hidea.ru" target="_blank" rel="noopener">HIDEA</a>
       <!-- .lg — самая крупная кнопка (HIDEA — флагман, мы их официальный дилер) -->
       <a class="bp bold" href="https://www.tohatsu.com" target="_blank" rel="noopener">Tohatsu</a>
-      <a class="bp" href="https://www.quicksilver-products.com" target="_blank" rel="noopener">Quicksilver&reg;</a>
+      <a class="bp" href="https://m-powergroup.ru/cat/masla-i-smazki.html" target="_blank" rel="noopener">Quicksilver&reg;</a>
       <a class="bp bold" href="https://yamaha-motor.com/water" target="_blank" rel="noopener">YAMAHA</a>
       <a class="bp" href="https://www.sea-pro.ru" target="_blank" rel="noopener">Sea-Pro</a>
       <a class="bp" href="https://www.attwood.com" target="_blank" rel="noopener">attwood</a>
       <a class="bp bold" href="https://www.suzukimarine.com" target="_blank" rel="noopener">SUZUKI</a>
-      <a class="bp" href="https://www.lowrance.com" target="_blank" rel="noopener">Lowrance</a>
-      <a class="bp" href="https://www.motorguide.com" target="_blank" rel="noopener">MotorGuide&reg;</a>
+      <a class="bp" href="https://lowrance.ru/" target="_blank" rel="noopener">Lowrance</a>
+      <a class="bp" href="https://m-powergroup.ru/cat/elektricheskie-motory-motorguide.html" target="_blank" rel="noopener">MotorGuide&reg;</a>
       <a class="bp bold" href="https://marine.honda.ru" target="_blank" rel="noopener">Honda Marine</a>
-      <a class="bp" href="https://www.humminbird.com" target="_blank" rel="noopener">Humminbird</a>
-      <a class="bp" href="https://www.evinrude.com" target="_blank" rel="noopener">Evinrude</a>
-      <a class="bp" href="https://www.raymarine.com" target="_blank" rel="noopener">Raymarine</a>
-      <a class="bp" href="https://www.garmin.com/en-US/marine" target="_blank" rel="noopener">Garmin</a>
+      <a class="bp" href="https://www.humminbird.ru/" target="_blank" rel="noopener">Humminbird</a>
+      <a class="bp" href="https://www.garmin.ru/" target="_blank" rel="noopener">Garmin</a>
     </div>
 
     <p class="brands-desc" style="font-size:0.85rem;letter-spacing:1px;color:rgba(255,255,255,0.5)">
@@ -180,7 +185,7 @@
 
 <!-- HIDEA -->
 <!-- Секция с подвесными моторами HIDEA. Карточки моторов сюда вставит script.js -->
-<section class="hipea-section" id="hipea">
+<section class="hipea-section" id="hidea">
   <div class="hipea-inner">
     <div class="sec-eye">Официальный дилер HIDEA</div>
 
@@ -203,7 +208,7 @@
 
 <!-- ABOUT -->
 <!-- Секция "О нас": два столбца — текст слева, карточка с режимом работы справа -->
-<section class="about-section" id="about">
+<section class="about-section" id="about-us">
   <div class="about-inner">
 
     <div class="atxt fi">
@@ -270,7 +275,7 @@
 
 <!-- CONTACT -->
 <!-- Секция "Контакты": слева — телефоны/адрес/часы, справа — стилизованная "карта" с пином -->
-<section class="contact-section" id="contact">
+<section class="contact-section" id="our-contacts">
   <div class="contact-inner">
 
     <div class="cblocks fi">
@@ -290,13 +295,18 @@
 
       <div class="cb">
         <div class="cb-lbl">Адрес</div>
-        <div class="cb-val" style="font-size:1.05rem">г. Саратов, ул. Октябрьская, 60</div>
+        <!-- data-copy — это data-атрибут (произвольный атрибут data-*). В нём лежит текст,
+             который скрипт скопирует в буфер обмена по клику. JS находит все элементы
+             с [data-copy] и вешает на них копирование (см. РАЗДЕЛ 7 в script.js). -->
+        <div class="cb-val" style="font-size:1.05rem" data-copy="г. Саратов, ул. Октябрьская, 60">г. Саратов, ул. Октябрьская, 60</div>
         <div class="cb-sub">Вблизи Волги</div>
       </div>
 
       <div class="cb">
         <div class="cb-lbl">Время работы</div>
-        <div class="cb-val" style="font-size:1.05rem">Пн&ndash;Пт: 10:00 &ndash; 18:00</div>
+        <!-- Тоже data-copy: по клику копируется режим работы. В самом тексте на экране
+             стоит &ndash; (короткое тире), а в data-copy — обычные символы для чистого копирования. -->
+        <div class="cb-val" style="font-size:1.05rem" data-copy="Пн–Пт: 10:00 – 18:00 (Сб, Вс — выходной)">Пн&ndash;Пт: 10:00 &ndash; 18:00</div>
         <!-- &ndash; — короткое тире – (между диапазонами) -->
         <div class="cb-sub">Сб, Вс &mdash; выходной</div>
       </div>
@@ -366,7 +376,7 @@
   </div>
 </div>
 
-<div id="cp-toast">НОМЕР СКОПИРОВАН</div>
+<div id="cp-toast">СКОПИРОВАНО</div>
 <!-- "Тост"-уведомление, всплывающее снизу, когда пользователь скопировал номер.
      По умолчанию невидимое (opacity:0). Скрипт включает/выключает его через id="cp-toast" -->
 

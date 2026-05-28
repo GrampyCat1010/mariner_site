@@ -1,20 +1,26 @@
 # Mariner — Boat & Motor Store Website / Сайт магазина «Маринер»
 
+A single-page website for "Mariner" — a boat, watercraft and outboard motor store in Saratov, Russia.
+Одностраничный сайт магазина водной техники «Маринер» (Саратов): катера, лодки, подвесные моторы.
+
+Live demo / Демо: https://grampycat1010.github.io/mariner_site/
+
+Built with plain HTML, CSS and JavaScript — no frameworks, no build step.
+Сделан на чистом HTML, CSS и JavaScript — без фреймворков и сборки.
+
 ---
 
 ## English
 
-A single-page website for "Mariner", a boat, watercraft and outboard motor store in Saratov, Russia. Built with plain HTML, CSS and JavaScript — no frameworks, no build step.
-
 ### Features
 
-- Sticky navigation with smooth scrolling to sections
-- Animated brand ticker (infinite seamless scroll)
-- "Porthole" brands showcase with links to manufacturer sites
-- HIDEA motors catalog — cards are generated dynamically from a JavaScript array
+- Sticky navigation with smooth scrolling to sections (#brands, #hidea, #about-us, #our-contacts)
+- Animated brand ticker with seamless infinite scroll
+- "Porthole" brand showcase linking to official distributors in Russia
+- HIDEA motor catalog — cards are generated dynamically from a JavaScript array
 - Modal window with full specs for each motor
 - "Open / Closed" badge that updates automatically based on the current day and time
-- Click-to-copy phone numbers (Clipboard API with a fallback for older browsers)
+- Click-to-copy for phone numbers, address and opening hours, with a toast notification
 - Fade-in animations on scroll via IntersectionObserver
 - Automatic light theme via the CSS prefers-color-scheme media query
 - Fully responsive layout for mobile devices
@@ -22,46 +28,45 @@ A single-page website for "Mariner", a boat, watercraft and outboard motor store
 ### Tech stack
 
 - HTML5
-- CSS3 (custom properties, grid, flexbox, clip-path, animations)
-- Vanilla JavaScript (no libraries)
+- CSS3 — custom properties, grid, flexbox, clip-path, animations, media queries
+- Vanilla JavaScript — no libraries
 - The logo is embedded directly in the JS file as a base64 data URL, so no separate image request is needed
 
-### Browser APIs used
+### Built-in Browser APIs used (not third-party libraries)
 
-- IntersectionObserver — tracks when elements enter the viewport to trigger fade-in animations
-- Clipboard API — copies phone numbers to the clipboard
+- IntersectionObserver — detects when elements enter the viewport to trigger fade-in animations
+- Clipboard API (navigator.clipboard) — copies phone, address and hours to the clipboard, with a textarea + execCommand fallback for older browsers
 - classList — toggles CSS classes to open the modal and switch the open/closed badge
-- querySelectorAll — finds all phone links to attach click handlers in one pass
+- querySelectorAll / getElementById — finds elements in the DOM
+- setInterval and Date — timer and current-time logic for the open/closed badge
 
 ### Project structure
 
-- index.html — page markup
-- style.css — all styles, including the light theme
-- script.js — logo, motor catalog, card rendering, modal, badge logic, copy-to-clipboard
+- index.html — page markup (fully commented)
+- style.css — all styles, including the light theme (fully commented)
+- script.js — logo, motor catalog, card rendering, modal, badge logic, copy-to-clipboard (fully commented)
 
 ### How to run
 
-Just open index.html in any modern browser. No server or installation required.
+Open index.html in any modern browser. No server or installation required.
 
 ### Author
 
-Bogdan Dubovitsky. The project was created as a commercial order for the store and as a final educational work.
+Bogdan Dubovitsky. Created as a commercial order for the store and as a final educational project.
 
 ---
 
 ## Русский
 
-Одностраничный сайт для магазина «Маринер» в Саратове — катера, лодки и подвесные моторы. Сделан на чистом HTML, CSS и JavaScript, без фреймворков и сборки.
-
 ### Возможности
 
-- Прилипающая навигация с плавной прокруткой к секциям
+- Прилипающая навигация с плавной прокруткой к секциям (#brands, #hidea, #about-us, #our-contacts)
 - Анимированная бегущая строка с брендами (бесшовная зацикленная прокрутка)
-- Витрина брендов в виде иллюминатора со ссылками на сайты производителей
+- Витрина брендов в виде иллюминатора со ссылками на официальных дистрибьюторов в России
 - Каталог моторов HIDEA — карточки создаются динамически из массива в JavaScript
 - Модальное окно с полными характеристиками каждого мотора
 - Бейдж «Открыто / Закрыто», который сам обновляется по текущему дню и времени
-- Копирование номеров телефона по клику (Clipboard API с запасным методом для старых браузеров)
+- Копирование телефона, адреса и времени работы по клику со всплывающим уведомлением
 - Плавное появление блоков при прокрутке через IntersectionObserver
 - Автоматическая светлая тема через CSS-функцию prefers-color-scheme
 - Адаптивная вёрстка под мобильные устройства
@@ -69,26 +74,27 @@ Bogdan Dubovitsky. The project was created as a commercial order for the store a
 ### Технологии
 
 - HTML5
-- CSS3 (переменные, grid, flexbox, clip-path, анимации)
-- Чистый JavaScript (без библиотек)
+- CSS3 — переменные, grid, flexbox, clip-path, анимации, медиа-запросы
+- Чистый JavaScript — без библиотек
 - Логотип встроен прямо в JS-файл как base64 data URL — отдельная загрузка картинки не нужна
 
-### Используемые Browser API
+### Используемые встроенные Browser API (не сторонние библиотеки)
 
 - IntersectionObserver — отслеживает появление элементов в зоне видимости для анимации
-- Clipboard API — копирует номера телефонов в буфер обмена
+- Clipboard API (navigator.clipboard) — копирует телефон, адрес и время работы в буфер; для старых браузеров есть запасной метод через textarea + execCommand
 - classList — переключает CSS-классы для открытия модального окна и смены бейджа «Открыто/Закрыто»
-- querySelectorAll — находит все телефонные ссылки и навешивает обработчики за один проход
+- querySelectorAll / getElementById — поиск элементов в DOM
+- setInterval и Date — таймер и работа со временем для бейджа «Открыто/Закрыто»
 
 ### Структура проекта
 
-- index.html — разметка страницы
-- style.css — все стили, включая светлую тему
-- script.js — логотип, каталог моторов, отрисовка карточек, модальное окно, логика бейджа, копирование номера
+- index.html — разметка страницы (полностью прокомментирована)
+- style.css — все стили, включая светлую тему (полностью прокомментировано)
+- script.js — логотип, каталог моторов, отрисовка карточек, модальное окно, логика бейджа, копирование (полностью прокомментировано)
 
 ### Как запустить
 
-Просто откройте index.html в любом современном браузере. Сервер и установка не нужны.
+Откройте index.html в любом современном браузере. Сервер и установка не нужны.
 
 ### Автор
 
