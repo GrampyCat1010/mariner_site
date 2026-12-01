@@ -38,146 +38,187 @@ document.getElementById('fl').src=LOGO;     // <img id="fl"> — логотип 
 
 // ──────────── РАЗДЕЛ 2: ДАННЫЕ ПО МОТОРАМ HIDEA ────────────
 
-const motors=[        // Массив motors — каталог моделей моторов.
-                      // Каждый элемент — объект с короткими ключами (для компактности):
-                      //   m  — model:       полное название модели
-                      //   ps — power (л.с.): мощность в лошадиных силах
-                      //   t  — type:        тип двигателя ("4-тактный" / "4-такт. EFI")
-                      //   c  — cylinders:   количество цилиндров
-                      //   v  — volume:      рабочий объём в куб.см
-                      //   wt — weight:      масса мотора
-                      //   s  — start:       тип запуска (Ручной / Электро / Электро + АКБ)
-                      //   tk — tank:        бак (встроенный / внешний)
-                      //   b  — badge:       бейдж в углу карточки ("ХИТ" / "ТОП" / "НОВИНКА" / null = без бейджа)
-                      //   d  — description: длинное описание для модального окна
+const motors = [
   {
-    m:'HIDEA HDF2.5HS', ps:'2.5', t:'4-тактный', c:'1',
-    v:'72 куб.см', wt:'17,5 кг', s:'Ручной', tk:'0,9 л (встроен.)',
-    b:null,
-    d:'Карбюраторный 4-тактный мотор. Передачи: вперёд/нейтраль. Макс. обороты 5250–5750 об/мин. Высота транца S-381 мм. Для тендеров и малых лодок.'
+    model: 'HD5FHS', power: '5', price: 62600, strokes: 2,
+    control: 'Румпельное', weight: 20, displacement: 102, transom: '435 мм*',
+    cylinders: 1, start: 'Ручной',
+    description: 'Лёгкий мотор для небольшой лодки ПВХ. Весит всего 20 кг, поэтому его удобно перевозить и снимать после рыбалки. *В рекомендациях Hidea указан транец 381 мм, уточняйте при подборе.',
+    note: 'В таблице Hidea Russia указано 435 мм, в рекомендациях по установке — 381 мм. Совместимость с транцем лодки стоит уточнить перед покупкой.',
+    source: 'https://hidea-russia.ru/motor/m5fs/',
+    photo: 'images/motors/hidea-5.webp'
   },
   {
-    m:'HIDEA HDF3.5HS', ps:'3.5', t:'4-тактный', c:'1',
-    v:'72 куб.см', wt:'17 кг', s:'Ручной', tk:'0,9 л (встроен.)',
-    b:null,
-    d:'4-тактный карбюраторный мотор. Макс. обороты 5250–5750 об/мин. Водяное охлаждение, CDI-зажигание. Румпельное управление. Для ПВХ лодок 2,5–3 м.'
+    model: 'HD9.8FHS', power: '9,8', price: 99000, strokes: 2,
+    control: 'Румпельное', weight: 26, displacement: 169, transom: '381 мм (S)',
+    cylinders: 2, start: 'Ручной',
+    description: 'Два цилиндра при весе 26 кг. Подойдёт для рыбалки и прогулок на лодке ПВХ, если мотор приходится часто снимать и перевозить.',
+    source: 'https://hidea-russia.ru/motor/m9-8fs/',
+    photo: 'images/motors/hidea-9-8.webp'
   },
   {
-    m:'HIDEA HDF5HAS', ps:'5', t:'4-тактный', c:'1',
-    v:'112 куб.см', wt:'22,5 кг', s:'Ручной', tk:'Внешний 12 л',
-    b:'ХИТ',
-    d:'4-тактный, объём 112 куб.см. Передачи F-N-R. Макс. обороты 4500–5500. Редуктор 2.08:1. Бак 12 л в комплекте. Для ПВХ лодок 3–3,5 м.'
+    model: 'HD9.9FHS PRO', power: '9,9 (20)', price: 139500, strokes: 2,
+    control: 'Румпельное', weight: 41, displacement: 324, transom: '381 мм (S)',
+    cylinders: 2, start: 'Ручной',
+    description: 'Тяговитая версия PRO для поездок со снаряжением. На шильдике указано 9,9 л.с. Для установки нужна лодка, рассчитанная на 20 л.с.',
+    source: 'https://hidea-russia.ru/motor/hd9-9fhs-pro-326-sm3/',
+    photo: 'images/motors/hidea-9-9-pro.webp'
   },
   {
-    m:'HIDEA HDF6HS', ps:'6', t:'4-тактный', c:'1',
-    v:'138 куб.см', wt:'29 кг', s:'Ручной', tk:'Встроен., непролив.',
-    b:null,
-    d:'Непроливной бак — безопасен при крене. 4-тактный карбюраторный двигатель. Передачи F-N-R. Водяное охлаждение. Для лодок 3–4 м.'
+    model: 'HD30FFES', power: '30', price: 244600, strokes: 2,
+    control: 'Дистанционное', weight: 60, displacement: 496, transom: '381 мм (S)',
+    cylinders: 2, start: 'Электростартер и ручной',
+    description: 'Мотор для лодки с рулевой консолью и коротким транцем. Электростартер упрощает запуск, ручной стартер выручит при разряженном аккумуляторе.',
+    source: 'https://hidea-russia.ru/motor/hd30fes/',
+    photo: 'images/motors/hidea-30.webp'
   },
   {
-    m:'HIDEA HDF9.9HS', ps:'9.9', t:'4-тактный', c:'1',
-    v:'212 куб.см', wt:'40 кг', s:'Ручной', tk:'Внешний',
-    b:null,
-    d:'212 куб.см, 1 цилиндр, карбюратор. Макс. обороты 4500–5500. Передачи F-N-R. Водяное охлаждение. Уверенное глиссирование для ПВХ лодок 3,5–4 м.'
+    model: 'HDEF30EFS-T EFI', power: '30 (40)', price: 468700, strokes: 4, efi: true,
+    control: 'Дистанционное', weight: 100, displacement: 747, transom: '381 мм (S)',
+    cylinders: 3, start: 'Электростартер',
+    description: 'Трёхцилиндровый EFI для консольной лодки с коротким транцем. Гидроподъём позволяет менять угол наклона мотора с места водителя.',
+    source: 'https://hidea-russia.ru/motor/lodochnyy-motor-hidea-hdef30efs-t-40ls/',
+    photo: 'images/motors/hidea-30-40.webp'
   },
   {
-    m:'HIDEA HDF9.9HES-IB', ps:'9.9', t:'4-тактный', c:'1',
-    v:'212 куб.см', wt:'46 кг', s:'Электро + АКБ', tk:'Внешний',
-    b:'НОВИНКА',
-    d:'Электростартер + аккумулятор в комплекте (IB). 212 куб.см, передачи F-N-R. Не нужен отдельный АКБ. Удобный запуск в любую погоду. Для лодок 3,5–4 м.'
+    model: 'HDEF50FVEL-T EFI', power: '50', price: 512300, strokes: 4, efi: true,
+    control: 'Дистанционное', weight: 128, displacement: 996, transom: '508 мм (L)',
+    cylinders: 4, start: 'Электростартер',
+    description: 'Четырёхцилиндровый мотор для рыбалки и прогулок на консольном катере. Электронный впрыск дозирует топливо, а гидроподъём упрощает регулировку наклона.',
+    source: 'https://hidea-russia.ru/motor/hdef50-efi/',
+    photo: 'images/motors/hidea-50.webp'
   },
   {
-    m:'HIDEA HDF15HS', ps:'15', t:'4-тактный', c:'2',
-    v:'345 куб.см', wt:'53 кг', s:'Ручной', tk:'Внешний',
-    b:null,
-    d:'2 цилиндра, 345 куб.см. Компрессия 9.0:1. Макс. обороты 4500–5500. Редуктор 2.08:1. Передачи F-N-R. Румпель. Для алюминиевых лодок 3,5–4,5 м.'
+    model: 'HDEF 60 FUEL-T EFI (белый)', power: '60', price: 535500, strokes: 4, efi: true,
+    control: 'Дистанционное', weight: 133, displacement: 996, transom: '508 мм (L)',
+    cylinders: 4, start: 'Электростартер',
+    description: 'Белая версия с редуктором 2,33:1 для катера, который часто ходит с пассажирами и снаряжением. Гидроподъём управляется с консоли.',
+    source: 'https://hidea-russia.ru/motor/lodochnyy-motor-hidea-hdef-60-fuel-t-efi-233-belyy/',
+    photo: 'images/motors/hidea-60.webp'
   },
   {
-    m:'HIDEA HDEF30FES-T', ps:'30', t:'4-такт. EFI', c:'3',
-    v:'747 куб.см', wt:'85 кг', s:'Электро', tk:'Внешний',
-    b:null,
-    d:'Инжекторный (EFI) 3-цилиндровый мотор. Дистанционное управление + гидроподъём транца (T). Экономичный расход. Для катеров и лодок 5–6 м.'
+    model: 'HDEF 90 FEL-T EFI', power: '90', price: 848000, strokes: 4, efi: true,
+    control: 'Дистанционное', weight: 175, displacement: 1832, transom: '508 мм (L)',
+    cylinders: 4, start: 'Электростартер',
+    description: 'Мотор с электронным впрыском для семейного или рыболовного катера. Запас мощности пригодится, когда на борту пассажиры и снаряжение.',
+    source: 'https://hidea-russia.ru/motor/lodochnyy-motor-hidea-hdef-90-fel-t-efi/',
+    photo: 'images/motors/hidea-90.webp'
   },
   {
-    m:'HIDEA HDEF40FEL-T', ps:'40', t:'4-такт. EFI', c:'3',
-    v:'747 куб.см', wt:'96 кг', s:'Электро', tk:'Внешний',
-    b:'ТОП',
-    d:'EFI-инжектор, 3 цилиндра, длинная нога (L), гидроподъём (T). Дистанционное управление. Стабильная мощность и низкий расход. Для катеров 5–6 м.'
+    model: 'HDEF 130 FEL-T EFI', power: '130', price: 886500, strokes: 4, efi: true,
+    control: 'Дистанционное', weight: 178, displacement: 1832, transom: '508 мм (L)',
+    cylinders: 4, start: 'Электростартер',
+    description: '130 л.с. для прогулочного или каютного катера. Подойдёт для длительных переходов, а гидроподъём позволяет подстроить угол мотора под загрузку.',
+    source: 'https://hidea-russia.ru/motor/lodochnyy-motor-hidea-hdef-130-fel-t-efi/',
+    photo: 'images/motors/hidea-130.webp'
   },
   {
-    m:'HIDEA HDEF50FVEL-T', ps:'50', t:'4-такт. EFI', c:'3',
-    v:'997 куб.см', wt:'107 кг', s:'Электро', tk:'Внешний',
-    b:'МОЩЬ',
-    d:'Флагманская EFI-модель. 997 куб.см, 3 цилиндра, длинная нога, гидроподъём. Дистанционное управление. Для мощных катеров 5,5–7 м.'
+    model: 'HDEF 150 DMEL-T', power: '150', price: 1253000, strokes: 4, efi: true,
+    control: 'Дистанционное, цифровое', weight: 230, displacement: 2785, transom: '508 мм (L)',
+    cylinders: 4, start: 'Электростартер',
+    description: 'Мотор объёмом 2,8 л для крупного прогулочного катера. Газ и реверс управляются электронно с консоли, что удобно при швартовке.',
+    note: 'Винт и цифровой пульт управления подбираются отдельно.',
+    source: 'https://hidea-russia.ru/motor/lodochnyy-motor-hidea-hdef-150-dmel-t/',
+    photo: 'images/motors/hidea-150.webp'
   },
+  {
+    model: 'HDEF 200 DMEL-T', power: '200', price: 1343000, strokes: 4, efi: true,
+    control: 'Дистанционное, цифровое', weight: 230, displacement: 2785, transom: '508 мм (L)',
+    cylinders: 4, start: 'Электростартер',
+    description: '200 л.с. для тяжёлого катера и длительных переходов с грузом. Цифровое управление газом и реверсом помогает точно дозировать тягу при манёврах.',
+    note: 'Винт и цифровой пульт управления подбираются отдельно.',
+    source: 'https://hidea-russia.ru/motor/lodochnyy-motor-hidea-hdef-200-dmel-t/',
+    photo: 'images/motors/hidea-200.webp'
+  }
 ];
 
 // ──────────── РАЗДЕЛ 3: ОТРИСОВКА КАРТОЧЕК МОТОРОВ ────────────
 
-const grid=document.getElementById('mg');   // grid — пустой контейнер <div id="mg"> в HTML, в него вставим карточки
+const motorGrid = document.getElementById('mg');
+const motorDialog = document.getElementById('mov');
+const priceFormatter = new Intl.NumberFormat('ru-RU', {
+  style: 'currency', currency: 'RUB', maximumFractionDigits: 0
+});
 
-motors.forEach(m=>{                         // Динамическое создание карточек
-                                            // Проходим по каждому объекту мотора m из массива motors
-                                            // и для каждого собираем свою карточку.
-  const c=document.createElement('div');    // Создаём новый <div> в памяти (ещё не на странице)
-  c.className='mcard fi';                   // .mcard — стиль карточки (тёмно-синяя плитка),
-                                            // .fi — fade-in (анимация появления при прокрутке к карточке)
+function motorSpecs(motor) {
+  return [
+    ['Управление', motor.control],
+    ['Вес', `${motor.weight} кг`],
+    ['Объём', `${motor.displacement} см³`],
+    ['Высота транца', motor.transom]
+  ];
+}
 
-  c.innerHTML=(m.b?`<div class="mtag">${m.b}</div>`:'')+
-                                            // Собираем HTML карточки строкой и вставляем через innerHTML.
-                                            // Примечание (на случай вопроса о безопасности/XSS): данные берутся
-                                            // ТОЛЬКО из нашего собственного массива motors выше, а не из ввода
-                                            // пользователя, поэтому подстановка через innerHTML здесь безопасна.
-                                            // Если бы текст приходил от пользователя — его надо было бы экранировать.
-                                            // Если у мотора есть бейдж (m.b не null) — добавляем уголок "ХИТ"/"ТОП"/"НОВИНКА".
-                                            // Иначе пустая строка — бейджа не будет.
-    `<div class="mps">${m.ps} <span>л.с.</span></div>`+    // Крупная мощность ("30 л.с.")
-    `<div class="mname">${m.m}</div>`+                      // Название модели
-    `<div class="mtype">${m.t}</div>`+                      // Плашка с типом ("4-тактный")
-    `<div class="mspecs">`+                                  // Сетка характеристик 2×2
-      `<div class="ms"><span class="msl">Цилиндров</span><span class="msv">${m.c}</span></div>`+
-      `<div class="ms"><span class="msl">Объём</span><span class="msv">${m.v}</span></div>`+
-      `<div class="ms"><span class="msl">Масса</span><span class="msv">${m.wt}</span></div>`+
-      `<div class="ms"><span class="msl">Запуск</span><span class="msv">${m.s}</span></div>`+
-    `</div>`+
-    `<div class="mfooter"><div class="mprice">По запросу</div><div class="mmore">Подробнее →</div></div>`;
-                                            // Низ карточки: цена + ссылка "Подробнее →"
+motors.forEach(motor => {
+  const card = document.createElement('article');
+  card.className = 'mcard fi';
+  const name = `HIDEA ${motor.model}`;
+  const type = `${motor.strokes}-тактный${motor.efi ? ' EFI' : ''}`;
+  const price = `Цена: ${priceFormatter.format(motor.price)}`;
 
-  c.addEventListener('click',()=>openMod(m));
-                                            // Вешаем на карточку обработчик клика:
-                                            // по клику запускается openMod(m) — открыть модалку с этим мотором
-  grid.appendChild(c);                      // Готовую карточку добавляем в контейнер #mg на странице
+  // Разметка заполняется только значениями из массива motors.
+  card.innerHTML = `
+    <img class="motor-photo card-photo" alt="${name}" loading="lazy" decoding="async">
+    <div class="mps">${motor.power} <span>л.с.</span></div>
+    <h3 class="mname">${name}</h3>
+    <div class="mtype">${type}</div>
+    <dl class="mspecs">
+      ${motorSpecs(motor).map(([label, value]) =>
+        `<div class="ms"><dt class="msl">${label}</dt><dd class="msv">${value}</dd></div>`
+      ).join('')}
+    </dl>
+    <p class="mdesc">${motor.description}</p>
+    <div class="mfooter">
+      <div class="mprice">${price}</div>
+      <button type="button" class="mmore" aria-haspopup="dialog" aria-label="Подробнее о ${name}">Подробнее →</button>
+    </div>
+  `;
+
+  const photo = card.querySelector('.card-photo');
+  photo.addEventListener('error', () => { photo.hidden = true; });
+  photo.src = motor.photo;
+  card.addEventListener('click', () => openMotorDialog(motor, name, type, price));
+  motorGrid.appendChild(card);
 });
 
 // ──────────── РАЗДЕЛ 4: МОДАЛЬНОЕ ОКНО МОТОРА ────────────
 
-const ov=document.getElementById('mov');    // ov — оверлей (затемнённая подложка) модального окна
+const modalPhoto = document.getElementById('motor-photo');
+const modalPhotoFrame = document.getElementById('motor-photo-frame');
+modalPhoto.addEventListener('load', () => { modalPhotoFrame.hidden = false; });
+modalPhoto.addEventListener('error', () => { modalPhotoFrame.hidden = true; });
 
-function openMod(m){                      // Функция, открывающая модальное окно карточек моторов, вставляет описание, название и характеристики.
-                                          // Аргумент m — объект мотора, по которому кликнули.
-  document.getElementById('mt').textContent=m.m+' — '+m.ps+' л.с.';
-                                          // mt = modal title. Пишем "HIDEA XXX — 30 л.с."
-  document.getElementById('md').textContent=m.d;
-                                          // md = modal description. Длинное описание мотора.
-  document.getElementById('ms').innerHTML=
-                                          // ms = modal specs. Строим HTML таблицы характеристик.
-    [['Тип',m.t],['Мощность',m.ps+' л.с.'],['Цилиндров',m.c],['Объём',m.v],
-     ['Масса',m.wt],['Запуск',m.s],['Реверс','F/N/R'],['Бак',m.tk]]
-                                          // Массив пар [подпись, значение]: 8 строк характеристик.
-    .map(([l,v])=>`<div class="mspec-row"><div class="mspec-lbl">${l}</div><div class="mspec-val">${v}</div></div>`)
-                                          // Для каждой пары [l, v] делаем HTML-строку с подписью и значением
-    .join('');                            // Склеиваем все строки в один HTML-блок
-  ov.classList.add('open');     // ov - оверлей модального окна
-                                          // Добавляем класс .open — по CSS оверлей становится видимым и кликабельным.
+function openMotorDialog(motor, name, type, price) {
+  document.getElementById('mt').textContent = name;
+  document.getElementById('md').textContent = motor.description;
+  document.getElementById('motor-source').href = motor.source;
+  document.getElementById('motor-price').textContent = price;
+  modalPhoto.alt = name;
+  modalPhoto.src = motor.photo;
+  modalPhotoFrame.hidden = !modalPhoto.complete || modalPhoto.naturalWidth === 0;
+
+  const note = document.getElementById('motor-note');
+  note.textContent = motor.note ?? '';
+  note.hidden = !motor.note;
+
+  const specs = [
+    ['Мощность', `${motor.power} л.с.`],
+    ['Двигатель', type],
+    ...motorSpecs(motor),
+    ['Цилиндры', motor.cylinders],
+    ['Запуск', motor.start]
+  ];
+
+  document.getElementById('ms').innerHTML = specs.map(([label, value]) =>
+    `<div class="mspec-row"><dt class="mspec-lbl">${label}</dt><dd class="mspec-val">${value}</dd></div>`
+  ).join('');
+  motorDialog.showModal();
 }
 
-document.getElementById('mx').addEventListener('click',()=>ov.classList.remove('open'));
-                                          // mx — крестик закрытия модалки. По клику снимаем класс .open — модалка прячется.
-
-ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('open');});
-                                          // Клик по затемнённому фону вокруг модалки тоже закрывает её.
-                                          // Проверка e.target===ov нужна, чтобы клики ВНУТРИ модалки не закрывали её
-                                          // (клики по содержимому всплывают сюда, но у них target !== ov).
+document.getElementById('mx').addEventListener('click', () => motorDialog.close());
+motorDialog.addEventListener('click', event => {
+  if (event.target === motorDialog) motorDialog.close();
+});
 
 // ──────────── РАЗДЕЛ 5: БЕЙДЖ "ОТКРЫТО / ЗАКРЫТО" ПО ТЕКУЩЕМУ ВРЕМЕНИ ────────────
 

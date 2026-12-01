@@ -197,9 +197,10 @@
     </div>
 
     <p class="hipea-intro fi">
-      HIDEA &mdash; надёжные 4-тактные подвесные лодочные моторы с отличным соотношением цены и качества.
-      Экономичны, просты в обслуживании, долговечны &mdash; идеальны для российских условий эксплуатации.
+      Двухтактные и четырёхтактные моторы HIDEA мощностью от 5 до 200 л.с. &mdash; от компактных моделей для рыбалки до инжекторных двигателей для больших катеров.
+      Подберём мотор под характеристики вашей лодки и условия эксплуатации.
     </p>
+    <p class="catalog-terms">Каталог предназначен для ознакомления с ассортиментом. Перед оформлением покупки необходимо согласовать с продавцом наличие товара, комплектацию, цену и условия получения.</p>
 
     <div class="motors-grid" id="mg"></div>
     <!-- Пустая сетка. id="mg" — сюда JS вставит карточки моторов из массива `motors` -->
@@ -237,7 +238,6 @@
         <li>Большой склад оригинальных запчастей для лодочных моторов</li>
         <li>Квалифицированный технический сервис &mdash; гарантийный и постгарантийный ремонт</li>
         <li>Бесплатная консультация по подбору мотора под вашу лодку и задачи</li>
-        <li>Доставка по Саратову и Саратовской области</li>
       </ul>
 
       <a href="tel:+79271502757" class="btn-gold" style="align-self:flex-start">&#9742; +7 (927) 150&#8209;27&#8209;57</a>
@@ -345,36 +345,29 @@
     <div class="footer-right">
       <div class="finfo">г. Саратов, ул. Октябрьская, 60</div>
       <div class="finfo">+7 (8452) 93&#8209;74&#8209;95 &nbsp;|&nbsp; +7 (927) 150&#8209;27&#8209;57</div>
-      <div class="finfo">ИП Дубовицкий С.А.</div>
+      <div class="finfo seller-name">Индивидуальный предприниматель Дубовицкий Станислав Анатольевич</div>
+      <div class="finfo">ИНН 645112168309 &nbsp;|&nbsp; ОГРНИП 319645100004601</div>
+      <div class="finfo">Пн&ndash;Пт: 10:00&ndash;18:00, Сб и Вс &mdash; выходные</div>
+      <div class="finfo">Обращения и претензии по адресу <a href="mailto:masterpower@inbox.ru">masterpower@inbox.ru</a></div>
     </div>
   </div>
 </footer>
 
 <!-- MODAL -->
-<!-- Модальное окно с подробностями о моторе. По умолчанию скрыто (opacity:0, pointer-events:none).
-     Открывается, когда пользователь кликает по карточке мотора (логика в script.js, функция openMod) -->
-<div class="modal-ov" id="mov">
-  <!-- .modal-ov — затемнённая подложка на весь экран. id="mov" — ловится скриптом -->
-  <div class="modal">
-    <!-- Сама "коробочка" модального окна с тёмно-синим фоном и золотой рамкой -->
-
-    <button class="modal-x" id="mx">&#10005;</button>
-    <!-- Крестик закрытия. &#10005; = ✕. id="mx" — на него скрипт вешает закрытие -->
-
-    <div class="modal-title" id="mt"></div>
-    <!-- Заголовок модалки (название мотора + л.с.). Текст вставляет скрипт через id="mt" -->
-
-    <div class="modal-desc" id="md"></div>
-    <!-- Описание мотора. Текст вставляет скрипт через id="md" -->
-
-    <div class="modal-specs" id="ms"></div>
-    <!-- Таблица характеристик (тип, мощность, цилиндры, объём и т.д.).
-         HTML генерирует скрипт через id="ms" -->
-
-    <a href="tel:+78452937495" class="btn-gold">+7 (8452) 93&#8209;74&#8209;95</a>
-    <!-- Кнопка "позвонить" внизу модалки -->
-  </div>
-</div>
+<!-- Модальное окно с подробностями о моторе, заполняется в script.js -->
+<dialog class="modal" id="mov" aria-labelledby="mt">
+  <button type="button" class="modal-x" id="mx" aria-label="Закрыть">&#10005;</button>
+  <h2 class="modal-title" id="mt"></h2>
+  <figure class="modal-photo-frame" id="motor-photo-frame" hidden>
+    <img class="motor-photo modal-photo" id="motor-photo" alt="" decoding="async">
+    <figcaption>Внешний вид может отличаться в зависимости от комплектации.</figcaption>
+  </figure>
+  <p class="modal-desc" id="md"></p>
+  <dl class="modal-specs" id="ms"></dl>
+  <p class="modal-desc" id="motor-note" hidden></p>
+  <a class="motor-source" id="motor-source" target="_blank" rel="noopener">Характеристики на Hidea Russia ↗</a>
+  <p class="mprice modal-price" id="motor-price"></p>
+</dialog>
 
 <div id="cp-toast">СКОПИРОВАНО</div>
 <!-- "Тост"-уведомление, всплывающее снизу, когда пользователь скопировал номер.

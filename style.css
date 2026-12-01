@@ -356,13 +356,14 @@ nav{
 .hipea-intro{                                      /* вступительный абзац к секции моторов */
   font-size:1rem;line-height:1.75;
   color:rgba(255,255,255,0.68);
-  max-width:660px;margin-bottom:38px;
+  max-width:660px;margin-bottom:16px;
   border-left:3px solid var(--gold);               /* золотая полоска слева */
   padding-left:16px;
 }
+.catalog-terms{font-size:0.95rem;line-height:1.5;color:rgba(255,255,255,0.75);max-width:660px;margin-bottom:22px}
 .motors-grid{                                      /* сетка карточек моторов (карточки добавляет JS) */
   display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(275px,1fr));
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));
                                                    /* колонки автоматически: каждая мин. 275px, всё лишнее место — поровну.
                                                       Сколько колонок поместится — столько и будет. Адаптивно */
   gap:2px;                                         /* 2px между карточками — создаёт золотые "швы" */
@@ -382,17 +383,19 @@ nav{
 }
 .mcard:hover{background:#1e2f5a}                   /* при наведении карточка светлеет */
 .mcard:hover::before{height:100%}                  /* и полоска вырастает на всю высоту карточки */
-
-.mtag{                                             /* угловой тег "ХИТ" / "ТОП" / "НОВИНКА" в правом верхнем углу */
-  position:absolute;top:13px;right:13px;
-  background:var(--gold);color:var(--navy);
-  font-family:'Russo One',sans-serif;
-  font-size:0.6rem;letter-spacing:2px;
-  padding:2px 8px;text-transform:uppercase;
+.motor-photo{
+  display:block;width:100%;object-fit:contain;
+  background:#fff;border-radius:4px;padding:8px;
 }
+.card-photo{height:180px;margin-bottom:5px}
+.modal-photo{height:clamp(125px,25vh,200px)}
+.modal-photo-frame{margin-bottom:14px}
+.modal-photo-frame figcaption{font-size:0.8rem;margin-top:5px;color:var(--text)}
+.motor-photo[hidden]{display:none}
+
 .mps{                                              /* большая надпись с мощностью (например, "30 л.с.") */
   font-family:'Russo One',sans-serif;
-  font-size:2.8rem;line-height:1;
+  font-size:clamp(1.9rem, 3vw, 2.8rem);line-height:1.1;
   color:var(--gold);letter-spacing:2px;
 }
 .mps span{font-size:1rem;color:var(--muted)}       /* "л.с." внутри — мельче и приглушённее */
@@ -415,17 +418,19 @@ nav{
   gap:7px;margin:4px 0;
 }
 .ms{display:flex;flex-direction:column}            /* одна ячейка характеристики (заголовок + значение) */
-.msl{font-size:0.6rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.msl,.mspec-lbl{font-size:0.75rem;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.76);text-transform:uppercase}
                                                    /* msl = "label" — подпись параметра ("Цилиндров", "Объём"...) */
-.msv{font-family:'Russo One',sans-serif;font-size:0.85rem;color:var(--white)}
+.msv,.mspec-val{font-size:1rem;font-weight:700;color:var(--white)}
                                                    /* msv = "value" — само значение */
+.mdesc{font-size:0.9rem;line-height:1.55;color:rgba(255,255,255,0.75);margin:4px 0 10px}
 .mfooter{                                          /* низ карточки: цена + "Подробнее →" */
   border-top:1px solid rgba(245,197,24,0.18);      /* золотая линия-разделитель */
-  padding-top:9px;margin-top:4px;
-  display:flex;align-items:center;justify-content:space-between;
+  padding-top:9px;margin-top:auto;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
 }
-.mprice{font-family:'Russo One',sans-serif;font-size:1rem;color:var(--gold)}
+.mprice{font-family:'Russo One',sans-serif;font-size:1.15rem;color:var(--gold);white-space:nowrap}
 .mmore{
+  background:none;border:0;padding:4px 0;cursor:pointer;font:inherit;
   font-size:0.68rem;color:var(--muted);
   letter-spacing:1px;text-transform:uppercase;
   text-decoration:underline;text-underline-offset:3px;
@@ -571,8 +576,10 @@ footer{
 }
 .footer-right{
   display:flex;flex-direction:column;
-  gap:4px;text-align:right;                        /* три строчки справа, выровнены по правому краю */
+  gap:4px;text-align:right;
 }
+.footer-right .seller-name{font-weight:700}
+.footer-right a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.footer-right{text-align:left}}
                                                    /* на узких экранах (≤600px) текст подвала по левому краю */
 .fbrand{display:flex;align-items:center;gap:10px}
@@ -584,28 +591,30 @@ footer{
 .finfo{font-size:0.75rem;color:rgba(255,255,255,0.28);letter-spacing:1px}
 
 /* ================= MODAL (модальное окно мотора) ================= */
-.modal-ov{                                         /* затемнённая подложка модального окна (на весь экран) */
-  position:fixed;inset:0;                          /* fixed — закреплено в окне; inset:0 — top/right/bottom/left = 0 */
-  background:rgba(0,0,0,0.88);                     /* почти чёрный полупрозрачный фон */
-  backdrop-filter:blur(8px);                       /* размытие того, что под подложкой */
-  z-index:500;                                     /* поверх всего (больше навигации) */
-  display:flex;align-items:center;justify-content:center;
-                                                   /* модалка по центру экрана */
-  opacity:0;pointer-events:none;                   /* по умолчанию невидимая и не кликабельная */
-  transition:opacity .3s;                          /* плавное появление */
+.modal::backdrop{
+  background:rgba(0,0,0,0.88);backdrop-filter:blur(8px);
+  opacity:0;
+  transition:opacity .3s,overlay .3s allow-discrete,display .3s allow-discrete;
 }
-.modal-ov.open{opacity:1;pointer-events:all}       /* класс .open добавляет JS — модалка появляется и реагирует на клики */
 
 .modal{                                            /* сама "коробочка" модалки */
   background:var(--navy);
   border:2px solid var(--gold);
-  padding:32px;
+  padding:clamp(18px,4vw,32px);
   width:90%;max-width:540px;                       /* 90% ширины экрана, но не больше 540px */
-  position:relative;
-  transform:translateY(28px);                      /* по умолчанию сдвинута на 28px вниз */
-  transition:transform .3s;
+  max-height:90vh;overflow-y:auto;margin:auto;
+  opacity:0;transform:translateY(28px);
+  transition:opacity .3s,transform .3s,overlay .3s allow-discrete,display .3s allow-discrete;
 }
-.modal-ov.open .modal{transform:translateY(0)}     /* при открытии модалка "выезжает" на место */
+.modal[open]{opacity:1;transform:translateY(0)}
+.modal[open]::backdrop{opacity:1}
+@starting-style{
+  .modal[open]{opacity:0;transform:translateY(28px)}
+  .modal[open]::backdrop{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .modal,.modal::backdrop{transition:none}
+}
 
 .modal-x{                                          /* кнопка-крестик закрытия (× в правом верхнем углу) */
   position:absolute;top:12px;right:14px;
@@ -617,7 +626,7 @@ footer{
 .modal-title{                                      /* заголовок модалки (название мотора) */
   font-family:'Russo One',sans-serif;
   font-size:1.55rem;letter-spacing:2px;
-  color:var(--gold);margin-bottom:12px;
+  color:var(--gold);margin-bottom:12px;padding-right:24px;
 }
 .modal-desc{                                       /* описание мотора */
   font-size:0.95rem;line-height:1.7;
@@ -629,8 +638,8 @@ footer{
 }
 .mspec-row{border-left:2px solid var(--gold);padding-left:9px}
                                                    /* одна строка характеристики с золотой полоской */
-.mspec-lbl{font-size:0.58rem;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.mspec-val{font-family:'Russo One',sans-serif;font-size:0.95rem;color:var(--white)}
+.motor-source{display:block;color:var(--gold);font-size:0.85rem;margin-bottom:16px;text-decoration:underline}
+.modal-price{font-size:clamp(1.2rem,5vw,1.65rem);border-top:1px solid rgba(128,128,128,0.3);padding-top:14px}
 
 /* ================= FADE (анимация появления при скролле) ================= */
 .fi{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
@@ -720,18 +729,19 @@ footer{
     .hipea-section .sec-eye { color: #1e3a6e; }
     .hipea-section .sec-title { color: #0d1b30; }
     .hipea-section .sec-title span { color: #1e3a6e; }
+    .catalog-terms { color: #1a2a4a; }
     .hipea-intro { color: #1a2a4a; border-left-color: #1e3a6e; }
     .motors-grid { background: rgba(30,58,110,0.08); border-color: rgba(30,58,110,0.15); }
     .mcard { background: #ffffff; box-shadow: 0 2px 8px rgba(13,27,80,0.1); color: #0d1b30; }
     .mcard:hover { background: #eef4ff; }
     .mcard::before { background: #1e3a6e; }
-    .mtag { background: #1e3a6e; color: #f5c518; }
     .mps { color: #1e3a6e; }
     .mps span { color: rgba(13,27,48,0.4); }
     .mname { color: #0d1b30; }
     .mtype { background: rgba(30,58,110,0.08); border-color: rgba(30,58,110,0.25); color: #1e3a6e; }
-    .msl { color: rgba(13,27,48,0.5); }
+    .msl { color: rgba(13,27,48,0.75); }
     .msv { color: #0d1b30; }
+    .mdesc { color: #1a2a4a; }
     .mfooter { border-top-color: rgba(13,27,48,0.15); }
     .mprice { color: #1e3a6e; }
     .mmore { color: rgba(13,27,48,0.4); }
@@ -780,13 +790,14 @@ footer{
     .finfo { color: rgba(255,255,255,0.55); }
 
     /* MODAL — модалка в светлой теме становится светлой */
-    .modal-ov { background: rgba(0,0,0,0.45); }
+    .modal::backdrop { background: rgba(0,0,0,0.45); }
     .modal { background: #ffffff; border-color: #1e3a6e; }
     .modal-title { color: #1e3a6e; }
-    .modal-desc { color: #1a2a4a; }
+    .modal-desc, .modal-photo-frame figcaption { color: #1a2a4a; }
     .mspec-row { border-left-color: #1e3a6e; }
-    .mspec-lbl { color: rgba(13,27,48,0.5); }
+    .mspec-lbl { color: rgba(13,27,48,0.75); }
     .mspec-val { color: #0d1b30; }
+    .motor-source { color: #1e3a6e; }
     .modal-x { color: rgba(13,27,48,0.4); }
     .modal-x:hover { color: #1e3a6e; }
   }
